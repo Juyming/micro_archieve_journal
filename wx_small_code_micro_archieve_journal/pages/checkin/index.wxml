@@ -1,0 +1,434 @@
+<view class="page-shell checkin-page">
+  <view class="safe-top" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="hero hero--compact">
+    <view class="hero__copy">
+      <text class="hero__title">任务中心 <text class="hero__sprout">🪴</text></text>
+      <text class="hero__subtitle">把“开始一下”变成看得见的分数、进度和反馈</text>
+    </view>
+  </view>
+
+  <view class="pill-tabs">
+    <view class="pill-tab {{currentTab === 'micro' ? 'pill-tab--active' : ''}}" data-tab="micro" bindtap="switchTab">微任务</view>
+    <view class="pill-tab {{currentTab === 'goal' ? 'pill-tab--active' : ''}}" data-tab="goal" bindtap="switchTab">目标记录</view>
+  </view>
+
+  <view class="stat-strip">
+    <view class="stat-strip__item">
+      <text class="stat-strip__label">今日积分</text>
+      <text class="stat-strip__value">{{todayScore}}</text>
+    </view>
+    <view class="stat-strip__item">
+      <text class="stat-strip__label">待同步</text>
+      <text class="stat-strip__value">{{queueCount}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{currentTab === 'micro'}}">
+    <view class="glass-card">
+      <view class="section-head">
+        <view class="section-head__left">
+          <!-- <view class="section-head__icon">微</view> -->
+          <text class="section-head__title">今天的小事</text>
+        </view>
+        <button class="button-ghost head-action" data-scope="micro" bindtap="openAddSheet">添加任务</button>
+      </view>
+
+      <block wx:for="{{microTasks}}" wx:key="id">
+        <view class="check-card">
+          <view class="check-card__top">
+            <view class="check-card__icon">{{item.icon}}</view>
+            <view class="check-card__body">
+              <view class="check-card__title-row">
+                <text class="check-card__title">{{item.title}}</text>
+                <text class="tag">{{item.level}}</text>
+              </view>
+
+              <text class="check-card__subtitle">{{item.subtitle}}</text>
+
+              <view class="check-card__chips">
+                <text class="tag {{item.progressed ? 'tag--blue' : ''}}">{{item.progressText}}</text>
+                <text class="tag tag--gold">{{item.stepText}}</text>
+              </view>
+
+              <text class="check-card__meta">{{item.statusText}}</text>
+
+              <view class="progress-track check-card__track" wx:if="{{item.progressed}}">
+                <view class="progress-bar" style="width: {{item.progressPercent * 100}}%;"></view>
+              </view>
+            </view>
+          </view>
+
+          <view class="check-card__actions">
+            <button class="check-card__action check-card__action--primary" data-kind="micro" data-task-id="{{item.id}}" bindtap="handleQuickTaskAction">{{item.buttonText}}</button>
+            <button class="check-card__action check-card__action--ghost" data-kind="micro" data-task-id="{{item.id}}" bindtap="openTaskEditor">修改</button>
+            <button wx:if="{{item.canUndo}}" class="check-card__action check-card__action--soft" data-kind="micro" data-task-id="{{item.id}}" bindtap="undoQuickTaskAction">撤销</button>
+            <button class="check-card__action check-card__action--danger" data-kind="micro" data-task-id="{{item.id}}" bindtap="removeTask">删除任务</button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view wx:if="{{goalMode === 'list'}}" class="glass-card">
+      <view class="section-head">
+        <view class="section-head__left">
+          <!-- <view class="section-head__icon">目</view> -->
+          <text class="section-head__title">目标清单</text>
+        </view>
+        <button class="button-ghost head-action" data-scope="goal" bindtap="openAddSheet">添加目标</button>
+      </view>
+
+      <block wx:for="{{goalTasks}}" wx:key="id">
+        <view class="check-card check-card--goal">
+          <view class="check-card__top">
+            <view class="check-card__icon">{{item.icon}}</view>
+            <view class="check-card__body">
+              <view class="check-card__title-row">
+                <text class="check-card__title">{{item.title}}</text>
+                <text class="tag tag--pink">{{item.category}}</text>
+              </view>
+
+              <text class="check-card__subtitle">{{item.subtitle}}</text>
+
+              <view class="check-card__chips">
+                <text class="tag {{item.progressed ? 'tag--blue' : ''}}">{{item.progressText}}</text>
+                <text class="tag tag--gold">{{item.stepText}}</text>
+              </view>
+
+              <text class="check-card__meta">{{item.statusText}}</text>
+
+              <view class="progress-track check-card__track" wx:if="{{item.progressed}}">
+                <view class="progress-bar" style="width: {{item.progressPercent * 100}}%;"></view>
+              </view>
+            </view>
+          </view>
+
+          <view class="check-card__actions">
+            <button class="check-card__action check-card__action--primary" data-kind="goal" data-task-id="{{item.id}}" bindtap="handleQuickTaskAction">{{item.buttonText}}</button>
+            <button class="check-card__action check-card__action--ghost" data-kind="goal" data-task-id="{{item.id}}" bindtap="openTaskEditor">修改</button>
+            <button wx:if="{{item.canUndo}}" class="check-card__action check-card__action--soft" data-kind="goal" data-task-id="{{item.id}}" bindtap="undoQuickTaskAction">撤销</button>
+            <button class="check-card__action check-card__action--danger" data-kind="goal" data-task-id="{{item.id}}" bindtap="removeTask">删除任务</button>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:else>
+      <view class="glass-card">
+        <view class="section-head">
+          <view class="section-head__left">
+            <view class="section-head__icon">选</view>
+            <text class="section-head__title">选择一个目标</text>
+          </view>
+          <button class="button-ghost head-action" data-scope="goal" bindtap="openAddSheet">添加目标</button>
+        </view>
+
+        <view class="goal-grid">
+          <block wx:for="{{goalTemplates}}" wx:key="id">
+            <view class="goal-pill {{goalForm.taskId === item.id ? 'goal-pill--active' : ''}}" data-task-id="{{item.id}}" bindtap="selectGoalFormTask">
+              <text class="goal-pill__icon">{{item.icon}}</text>
+              <text class="goal-pill__title">{{item.title}}</text>
+              <text class="goal-pill__meta">{{item.targetValue}}{{item.unit}} · {{item.category}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <view class="glass-card">
+        <view class="section-head">
+          <view class="section-head__left">
+            <view class="section-head__icon">填</view>
+            <text class="section-head__title">填写记录</text>
+          </view>
+        </view>
+
+        <view class="grid-two goal-inputs">
+          <view class="field">
+            <text class="field__label">实际完成值</text>
+            <input class="field__input" type="digit" placeholder="输入数字" data-field="actualValue" bindinput="handleGoalInput" value="{{goalForm.actualValue}}" />
+          </view>
+          <view class="field">
+            <text class="field__label">目标值</text>
+            <input class="field__input" type="digit" placeholder="输入数字" data-field="targetValue" bindinput="handleGoalInput" value="{{goalForm.targetValue}}" />
+          </view>
+        </view>
+
+        <view class="field">
+          <text class="field__label">单位</text>
+          <input class="field__input" data-field="unit" bindinput="handleGoalInput" value="{{goalForm.unit}}" />
+        </view>
+
+        <view class="field">
+          <text class="field__label">想为这次记录补一句什么？</text>
+          <textarea class="field__textarea" maxlength="140" data-field="note" bindinput="handleGoalInput" value="{{goalForm.note}}"></textarea>
+        </view>
+
+        <view class="sheet-actions">
+          <button class="button-primary" bindtap="submitGoalRecord">保存记录</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{feedbackHistory.length}}" class="glass-card feedback-card">
+    <view class="section-head">
+      <view class="section-head__left">
+        <view class="section-head__icon">评</view>
+        <text class="section-head__title">最近反馈</text>
+      </view>
+      <text class="section-head__meta">最近 3 条</text>
+    </view>
+
+    <block wx:for="{{feedbackHistory}}" wx:key="id">
+      <view class="feedback-item">
+        <view class="feedback-item__row">
+          <text class="feedback-item__task">{{item.taskTitle}}</text>
+          <text class="tag tag--orange">{{item.scoreText}}</text>
+        </view>
+        <text class="feedback-item__title">{{item.title}}</text>
+        <text class="feedback-item__body">{{item.body}}</text>
+        <text class="feedback-item__time">{{item.time}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{taskSheetVisible}}" class="overlay" bindtap="closeTaskSheet"></view>
+  <view wx:if="{{taskSheetVisible}}" class="bottom-sheet">
+    <text class="sheet-title">补充这次打卡</text>
+    <text class="sheet-subtitle">你可以改实际完成值，也可以把误点的记录撤回。</text>
+
+    <view class="field">
+      <text class="field__label">完成状态</text>
+      <view class="chips">
+        <view class="chip {{taskForm.status === 'done' ? 'chip--active' : ''}}" data-status="done" bindtap="selectTaskStatus">完成</view>
+        <view class="chip {{taskForm.status === 'partial' ? 'chip--active' : ''}}" data-status="partial" bindtap="selectTaskStatus">部分完成</view>
+        <view class="chip {{taskForm.status === 'missed' ? 'chip--active' : ''}}" data-status="missed" bindtap="selectTaskStatus">撤销本次</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field__label">实际完成值</text>
+      <input class="field__input" type="digit" data-field="actualValue" bindinput="handleTaskInput" value="{{taskForm.actualValue}}" placeholder="输入数字" />
+    </view>
+
+    <view class="field">
+      <text class="field__label">备注</text>
+      <textarea class="field__textarea" maxlength="100" data-field="note" bindinput="handleTaskInput" value="{{taskForm.note}}"></textarea>
+    </view>
+
+    <view class="sheet-actions">
+      <button class="button-ghost" bindtap="closeTaskSheet">取消</button>
+      <button class="button-primary" bindtap="submitTaskSheet">保存</button>
+    </view>
+  </view>
+
+  <view wx:if="{{addSheetVisible}}" class="overlay" bindtap="closeAddSheet"></view>
+  <view wx:if="{{addSheetVisible}}" class="bottom-sheet add-sheet">
+    <text class="sheet-title">{{addScope === 'goal' ? '添加目标' : '添加微任务'}}</text>
+    <text class="sheet-subtitle">可以先从任务库里选，也可以完全自己定义。</text>
+
+    <view class="pill-tabs sheet-tabs">
+      <view class="pill-tab {{addSheetTab === 'library' ? 'pill-tab--active' : ''}}" data-tab="library" bindtap="switchAddSheetTab">从模板添加</view>
+      <view class="pill-tab {{addSheetTab === 'custom' ? 'pill-tab--active' : ''}}" data-tab="custom" bindtap="switchAddSheetTab">自定义任务</view>
+    </view>
+
+    <view wx:if="{{addSheetTab === 'library'}}">
+      <block wx:if="{{addScope === 'micro'}}">
+        <view class="library-grid">
+          <block wx:for="{{availableMicroLibrary}}" wx:key="id">
+            <view class="library-card {{selectedLibraryTemplateId === item.id ? 'library-card--active' : ''}}" data-template-id="{{item.id}}" bindtap="pickLibraryTask">
+              <view class="library-card__head">
+                <text class="library-card__icon">{{item.icon}}</text>
+                <text class="tag {{item.alreadyAdded ? 'tag--blue' : ''}}">{{item.alreadyAdded ? '已在列表' : '可作为模板'}}</text>
+              </view>
+              <text class="library-card__title">{{item.title}}</text>
+              <text class="library-card__meta">{{item.targetText}} · {{item.levelName}}</text>
+              <text class="library-card__hint">{{item.stateText}}</text>
+            </view>
+          </block>
+        </view>
+      </block>
+
+      <block wx:if="{{addScope === 'goal'}}">
+        <view class="library-grid">
+          <block wx:for="{{availableGoalLibrary}}" wx:key="id">
+            <view class="library-card library-card--goal {{selectedLibraryTemplateId === item.id ? 'library-card--active' : ''}}" data-template-id="{{item.id}}" bindtap="pickLibraryTask">
+              <view class="library-card__head">
+                <text class="library-card__icon">{{item.icon}}</text>
+                <text class="tag {{item.alreadyAdded ? 'tag--blue' : ''}}">{{item.alreadyAdded ? '已在列表' : '可作为模板'}}</text>
+              </view>
+              <text class="library-card__title">{{item.title}}</text>
+              <text class="library-card__meta">{{item.targetText}} · {{item.category}}</text>
+              <text class="library-card__hint">{{item.stateText}}</text>
+            </view>
+          </block>
+        </view>
+      </block>
+
+      <view class="empty-note">先点一个模板，会弹出编辑窗口，改好以后再确认添加。</view>
+    </view>
+
+    <view wx:else>
+      <view class="add-sheet__form">
+        <view class="field">
+          <text class="field__label">名称</text>
+          <input class="field__input" data-field="title" bindinput="handleCustomInput" value="{{customForm.title}}" placeholder="例如：背 20 个单词" />
+        </view>
+
+        <view class="field">
+          <text class="field__label">补一句提示</text>
+          <input class="field__input" data-field="subtitle" bindinput="handleCustomInput" value="{{customForm.subtitle}}" placeholder="给自己留一句提示" />
+        </view>
+
+        <view class="grid-two goal-inputs">
+          <view class="field">
+            <text class="field__label">目标值</text>
+            <input class="field__input" type="digit" data-field="targetValue" bindinput="handleCustomInput" value="{{customForm.targetValue}}" placeholder="输入目标值" />
+          </view>
+          <view class="field">
+            <text class="field__label">单位</text>
+            <input class="field__input" data-field="unit" bindinput="handleCustomInput" value="{{customForm.unit}}" placeholder="杯 / 页 / 公里 / 分钟" />
+          </view>
+        </view>
+
+        <view class="grid-two goal-inputs">
+          <view class="field">
+            <text class="field__label">每次打卡增加</text>
+            <input class="field__input" type="digit" data-field="quickStep" bindinput="handleCustomInput" value="{{customForm.quickStep}}" placeholder="每次增加多少" />
+          </view>
+          <view class="field">
+            <text class="field__label">打卡方式</text>
+            <view class="chips">
+              <view class="chip {{customForm.quickMode === 'increment' ? 'chip--active' : ''}}" data-mode="increment" bindtap="pickCustomMode">逐步累加</view>
+              <view class="chip {{customForm.quickMode === 'complete' ? 'chip--active' : ''}}" data-mode="complete" bindtap="pickCustomMode">一次完成</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="field">
+          <text class="field__label">难度等级</text>
+          <view class="chips">
+            <block wx:for="{{creatorLevels}}" wx:key="id">
+              <view class="chip {{customForm.level === item.id ? 'chip--active' : ''}}" data-level="{{item.id}}" bindtap="pickCreatorLevel">{{item.label}}</view>
+            </block>
+          </view>
+        </view>
+      </view>
+
+      <view class="sheet-actions add-sheet__actions">
+        <button class="button-ghost" bindtap="closeAddSheet">取消</button>
+        <button class="button-primary" bindtap="submitCustomTask">添加到列表</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{libraryEditorVisible}}" class="overlay overlay--dialog" bindtap="closeLibraryEditor"></view>
+  <view wx:if="{{libraryEditorVisible}}" class="dialog-card library-dialog">
+    <view class="section-head library-dialog__head">
+      <view class="section-head__left">
+        <view class="section-head__icon">模</view>
+        <text class="section-head__title">{{libraryEditorMode === 'task' ? '修改任务' : '改一改再添加'}}</text>
+      </view>
+      <button class="library-dialog__close" bindtap="closeLibraryEditor">关闭</button>
+    </view>
+
+    <text class="inline-note">{{libraryEditorMode === 'task' ? '这里修改的是你当前列表里的任务，保存后会直接更新。' : '模板会一直保留在任务库里，这里只是在复制一份出来，按你的习惯调整。'}}</text>
+
+    <view class="field">
+      <text class="field__label">名称</text>
+      <input class="field__input" data-field="title" bindinput="handleLibraryInput" value="{{libraryForm.title}}" placeholder="例如：背 20 个单词" />
+    </view>
+
+    <view class="field">
+      <text class="field__label">补一句提示</text>
+      <input class="field__input" data-field="subtitle" bindinput="handleLibraryInput" value="{{libraryForm.subtitle}}" placeholder="给自己留一句提示" />
+    </view>
+
+    <view class="grid-two goal-inputs">
+      <view class="field">
+        <text class="field__label">目标值</text>
+        <input class="field__input" type="digit" data-field="targetValue" bindinput="handleLibraryInput" value="{{libraryForm.targetValue}}" placeholder="输入目标值" />
+      </view>
+      <view class="field">
+        <text class="field__label">单位</text>
+        <input class="field__input" data-field="unit" bindinput="handleLibraryInput" value="{{libraryForm.unit}}" placeholder="杯 / 页 / 公里 / 分钟" />
+      </view>
+    </view>
+
+    <view class="grid-two goal-inputs">
+      <view class="field">
+        <text class="field__label">每次打卡增加</text>
+        <input class="field__input" type="digit" data-field="quickStep" bindinput="handleLibraryInput" value="{{libraryForm.quickStep}}" placeholder="每次增加多少" />
+      </view>
+      <view class="field">
+        <text class="field__label">打卡方式</text>
+        <view class="chips">
+          <view class="chip {{libraryForm.quickMode === 'increment' ? 'chip--active' : ''}}" data-mode="increment" bindtap="pickLibraryMode">逐步累加</view>
+          <view class="chip {{libraryForm.quickMode === 'complete' ? 'chip--active' : ''}}" data-mode="complete" bindtap="pickLibraryMode">一次完成</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field__label">难度等级</text>
+      <view class="chips">
+        <block wx:for="{{creatorLevels}}" wx:key="id">
+          <view class="chip {{libraryForm.level === item.id ? 'chip--active' : ''}}" data-level="{{item.id}}" bindtap="pickLibraryLevel">{{item.label}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="sheet-actions">
+      <button class="button-ghost" bindtap="closeLibraryEditor">取消</button>
+      <button class="button-primary" bindtap="submitLibraryTask">{{libraryEditorMode === 'task' ? '保存修改' : '确认添加到列表'}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{checkinPrompt.visible}}" class="overlay overlay--dialog" bindtap="cancelCheckinPrompt"></view>
+  <view wx:if="{{checkinPrompt.visible}}" class="dialog-card checkin-prompt">
+    <text class="sheet-title">{{checkinPrompt.title}}</text>
+    <text class="sheet-subtitle">{{checkinPrompt.subtitle}}</text>
+
+    <view wx:if="{{checkinPrompt.mode === 'complete'}}" class="field">
+      <input
+        class="field__input checkin-prompt__input"
+        focus
+        maxlength="80"
+        placeholder="{{checkinPrompt.placeholder}}"
+        value="{{checkinPrompt.inputValue}}"
+        bindinput="handleCheckinPromptInput"
+      />
+    </view>
+
+    <view wx:else class="checkin-prompt__amount">
+      <text class="checkin-prompt__sentence">我已经完成了</text>
+
+      <view class="checkin-prompt__picker-row">
+        <picker-view class="checkin-prompt__picker" indicator-style="height: 84rpx;" value="{{checkinPrompt.pickerValue}}" bindchange="handleCheckinPromptPickerChange">
+          <picker-view-column>
+            <view wx:for="{{checkinPrompt.amountOptions}}" wx:key="*this" class="checkin-prompt__picker-item">{{item}}</view>
+          </picker-view-column>
+        </picker-view>
+        <text class="checkin-prompt__unit">{{checkinPrompt.unit}}</text>
+      </view>
+
+      <text class="checkin-prompt__sentence">的「{{checkinPrompt.taskTitle}}」任务</text>
+      <text class="checkin-prompt__summary">当前选择 {{checkinPrompt.selectedAmount}}{{checkinPrompt.unit}} / 目标 {{checkinPrompt.targetValue}}{{checkinPrompt.unit}}</text>
+    </view>
+
+    <view class="sheet-actions">
+      <button class="button-ghost" bindtap="cancelCheckinPrompt">取消</button>
+      <button class="button-primary" bindtap="confirmCheckinPrompt">确认打卡</button>
+    </view>
+  </view>
+
+  <view wx:if="{{guestMode}}" class="guest-mask" catchtap="goLogin">
+    <view class="guest-mask__card" catchtap="noop">
+      <text class="guest-mask__title">当前是游客模式</text>
+      <text class="guest-mask__desc">打卡、补录、加任务和目标记录都需要先登录，避免数据继续落到假账号里。</text>
+      <button class="button-primary guest-mask__button" bindtap="goLogin">去登录</button>
+    </view>
+  </view>
+</view>

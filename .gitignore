@@ -1,0 +1,43 @@
+﻿# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+coverage.xml
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Databases
+*.sqlite3
+*.db
+
+# Django generated
+staticfiles/
+media/
+
+# Local tools
+cloudflared.exe
+
+# WeChat DevTools private files
+wx_small_code_micro_archieve_journal/project.private.config.json

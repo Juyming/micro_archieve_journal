@@ -1,0 +1,171 @@
+<view class="page-shell footprint-page">
+  <view class="safe-top" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="hero hero--compact">
+    <view class="hero__copy">
+      <text class="hero__title">成长报告 <text class="hero__sprout">🌱</text></text>
+      <text class="hero__subtitle">把你的微小坚持，整理成看得见的成长</text>
+    </view>
+
+    <view class="hero__art">
+      <view class="hero__sun">📊</view>
+      <view class="hero__cloud"></view>
+      <view class="hero__mini">✓</view>
+    </view>
+  </view>
+
+  <view class="pill-tabs">
+    <view class="pill-tab {{footprintTab === 'report' ? 'pill-tab--active' : ''}}" data-tab="report" bindtap="switchFootprintTab">成长报告</view>
+    <view class="pill-tab {{footprintTab === 'achievement' ? 'pill-tab--active' : ''}}" data-tab="achievement" bindtap="switchFootprintTab">成就墙</view>
+  </view>
+
+  <view wx:if="{{footprintTab === 'report'}}">
+    <view class="pill-tabs report-tabs">
+      <view class="pill-tab {{reportPeriod === 'week' ? 'pill-tab--active' : ''}}" data-period="week" bindtap="switchReportPeriod">周报</view>
+      <view class="pill-tab {{reportPeriod === 'month' ? 'pill-tab--active' : ''}}" data-period="month" bindtap="switchReportPeriod">月报</view>
+      <view class="pill-tab {{reportPeriod === 'year' ? 'pill-tab--active' : ''}}" data-period="year" bindtap="switchReportPeriod">年报</view>
+    </view>
+
+    <view wx:if="{{currentReport}}" class="glass-card report-summary">
+      <view class="report-summary__copy">
+        <text class="report-summary__title">{{currentReport.title}}</text>
+        <text class="report-summary__subtitle">{{currentReport.subtitle}}</text>
+
+        <view class="report-summary__stats">
+          <view class="report-summary__stat">
+            <text class="report-summary__stat-label">完成小事</text>
+            <text class="report-summary__stat-value">{{currentReport.completed}}</text>
+          </view>
+          <view class="report-summary__stat">
+            <text class="report-summary__stat-label">活跃天数</text>
+            <text class="report-summary__stat-value">{{currentReport.activeDays}}</text>
+          </view>
+          <view class="report-summary__stat">
+            <text class="report-summary__stat-label">累计得分</text>
+            <text class="report-summary__stat-value">{{currentReport.score}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="report-summary__art">★</view>
+    </view>
+
+    <view wx:if="{{currentReport}}" class="glass-card">
+      <view class="section-head">
+        <view class="section-head__left">
+          <view class="section-head__icon">览</view>
+          <text class="section-head__title">数据概览</text>
+        </view>
+      </view>
+
+      <view class="overview-grid">
+        <block wx:for="{{currentReport.overviewCards}}" wx:key="id">
+          <view class="overview-card">
+            <text class="overview-card__icon">{{item.icon}}</text>
+            <text class="overview-card__title">{{item.title}}</text>
+            <text class="overview-card__meta">完成 {{item.count}} 次</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:if="{{currentReport}}" class="glass-card">
+      <view class="section-head">
+        <view class="section-head__left">
+          <view class="section-head__icon">亮</view>
+          <text class="section-head__title">阶段亮点</text>
+        </view>
+      </view>
+
+      <view class="report-highlight">
+        <view class="report-highlight__list">
+          <block wx:for="{{currentReport.highlights}}" wx:key="label">
+            <view class="report-highlight__item">
+              <text class="report-highlight__icon">{{item.icon}}</text>
+              <view class="report-highlight__copy">
+                <text class="report-highlight__label">{{item.label}}</text>
+                <text class="report-highlight__value">{{item.value}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+
+        <view class="report-chart">
+          <text class="report-chart__title">{{currentReport.chartCaption}}</text>
+          <scroll-view wx:if="{{currentReport.chartScrollable}}" class="report-chart__viewport {{currentReport.chartViewportClass}}" scroll-x enhanced show-scrollbar="{{false}}">
+            <view class="report-chart__bars report-chart__bars--scroll {{currentReport.chartBarsClass}}" style="width: {{currentReport.chartContentWidth}};">
+              <block wx:for="{{currentReport.bars}}" wx:key="id">
+                <view class="report-chart__item {{currentReport.chartItemClass}}">
+                  <view class="report-chart__bar" style="height: {{item.height}};"></view>
+                  <text class="report-chart__label">{{item.label}}</text>
+                </view>
+              </block>
+            </view>
+          </scroll-view>
+          <view wx:else class="report-chart__bars">
+            <block wx:for="{{currentReport.bars}}" wx:key="id">
+              <view class="report-chart__item">
+                <view class="report-chart__bar" style="height: {{item.height}};"></view>
+                <text class="report-chart__label">{{item.label}}</text>
+              </view>
+            </block>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{currentReport}}" class="glass-card report-quote">
+      <text class="report-quote__mark">“</text>
+      <view class="report-quote__copy">
+        <text class="report-quote__text">{{currentReport.footerNote}}</text>
+        <text class="report-quote__sub">成长不是一口气冲完，而是愿意一次次回来。</text>
+      </view>
+      <text class="report-quote__plant">🌱</text>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="pill-tabs report-tabs">
+      <view class="pill-tab {{achievementFilter === 'all' ? 'pill-tab--active' : ''}}" data-filter="all" bindtap="switchAchievementFilter">全部</view>
+      <view class="pill-tab {{achievementFilter === 'unlocked' ? 'pill-tab--active' : ''}}" data-filter="unlocked" bindtap="switchAchievementFilter">已解锁</view>
+      <view class="pill-tab {{achievementFilter === 'ongoing' ? 'pill-tab--active' : ''}}" data-filter="ongoing" bindtap="switchAchievementFilter">进行中</view>
+    </view>
+
+    <view class="stat-strip">
+      <view class="stat-strip__item">
+        <text class="stat-strip__label">已解锁</text>
+        <text class="stat-strip__value">{{achievementStats.unlocked}}</text>
+      </view>
+      <view class="stat-strip__item">
+        <text class="stat-strip__label">进行中</text>
+        <text class="stat-strip__value">{{achievementStats.ongoing}}</text>
+      </view>
+    </view>
+
+    <view class="achievement-grid">
+      <block wx:for="{{visibleAchievements}}" wx:key="id">
+        <view class="achievement-card achievement-card--{{item.theme}}" data-achievement-id="{{item.id}}" bindtap="showAchievementDetail">
+          <view class="achievement-card__art">{{item.icon}}</view>
+          <text class="achievement-card__title">{{item.title}}</text>
+          <text class="achievement-card__desc">{{item.description}}</text>
+          <text class="tag {{item.unlocked ? '' : 'tag--orange'}}">{{item.unlocked ? '已解锁' : '进行中'}}</text>
+
+          <view wx:if="{{!item.unlocked}}" class="achievement-card__progress">
+            <text class="achievement-card__progress-text">{{item.progress}} / {{item.target}}</text>
+            <view class="progress-track">
+              <view class="progress-bar" style="width: {{item.progressPercent * 100}}%;"></view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view wx:if="{{guestMode}}" class="guest-mask" catchtap="goLogin">
+    <view class="guest-mask__card" catchtap="noop">
+      <text class="guest-mask__title">当前是游客模式</text>
+      <text class="guest-mask__desc">成长报告、趋势统计和成就墙都属于个人数据，需要登录后才能查看。</text>
+      <button class="button-primary guest-mask__button" bindtap="goLogin">去登录</button>
+    </view>
+  </view>
+</view>

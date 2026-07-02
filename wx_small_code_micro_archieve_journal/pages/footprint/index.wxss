@@ -1,0 +1,349 @@
+.report-tabs .pill-tab {
+  font-size: 30rpx;
+}
+
+.report-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.report-summary__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-summary__title {
+  display: block;
+  font-size: 54rpx;
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.report-summary__subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #85715f;
+  line-height: 1.68;
+}
+
+.report-summary__stats {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 24rpx;
+}
+
+.report-summary__stat {
+  flex: 1;
+  padding: 18rpx 14rpx;
+  border-radius: 24rpx;
+  background: #faf7f1;
+  border: 2rpx solid #f1e8dc;
+}
+
+.report-summary__stat-label {
+  display: block;
+  font-size: 22rpx;
+  color: #b09f8e;
+  text-align: center;
+}
+
+.report-summary__stat-value {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.report-summary__art {
+  width: 154rpx;
+  height: 154rpx;
+  border-radius: 999rpx;
+  background: radial-gradient(circle at 40% 35%, #fff3b8 0%, #ffd96d 58%, #ffc449 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72rpx;
+  box-shadow: 0 18rpx 40rpx rgba(255, 197, 81, 0.2);
+  flex-shrink: 0;
+}
+
+.overview-grid {
+  display: flex;
+  gap: 16rpx;
+}
+
+.overview-card {
+  flex: 1;
+  padding: 22rpx 18rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(180deg, #fffef9 0%, #f8f5ef 100%);
+  border: 2rpx solid #f0e8dd;
+  text-align: center;
+}
+
+.overview-card__icon {
+  display: block;
+  font-size: 50rpx;
+}
+
+.overview-card__title {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.overview-card__meta {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #8f7b68;
+}
+
+.report-highlight {
+  display: flex;
+  gap: 20rpx;
+}
+
+.report-highlight__list {
+  width: 46%;
+}
+
+.report-highlight__item {
+  display: flex;
+  gap: 12rpx;
+  padding: 14rpx 0;
+  border-bottom: 2rpx dashed rgba(236, 227, 215, 0.95);
+}
+
+.report-highlight__item:last-child {
+  border-bottom: none;
+}
+
+.report-highlight__icon {
+  width: 42rpx;
+  text-align: center;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.report-highlight__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-highlight__label {
+  display: block;
+  font-size: 24rpx;
+  color: #b29f8c;
+}
+
+.report-highlight__value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  line-height: 1.58;
+  font-weight: 600;
+  color: #6d5847;
+}
+
+.report-chart {
+  flex: 1;
+  min-width: 0;
+  padding-left: 4rpx;
+}
+
+.report-chart__title {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: #a69381;
+  text-align: center;
+}
+
+.report-chart__viewport {
+  width: 100%;
+  margin-top: 18rpx;
+}
+
+.report-chart__viewport--month {
+  height: 214rpx;
+}
+
+.report-chart__viewport--year {
+  height: 214rpx;
+}
+
+.report-chart__bars {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 170rpx;
+  margin-top: 18rpx;
+}
+
+.report-chart__bars--scroll {
+  justify-content: flex-start;
+  gap: 18rpx;
+  min-height: 170rpx;
+  margin-top: 0;
+  padding: 0 10rpx 8rpx 0;
+  box-sizing: border-box;
+}
+
+.report-chart__bars--month {
+  width: max-content;
+}
+
+.report-chart__bars--year {
+  width: max-content;
+}
+
+.report-chart__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.report-chart__item--month {
+  flex: none;
+  width: 42rpx;
+}
+
+.report-chart__item--year {
+  flex: none;
+  width: 54rpx;
+}
+
+.report-chart__bar {
+  width: 28rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(180deg, #b9d98b 0%, #8fbd62 100%);
+}
+
+.report-chart__label {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #8f7b68;
+}
+
+.report-quote {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: linear-gradient(135deg, #fff7e5 0%, #fffdf6 100%);
+}
+
+.report-quote__mark {
+  font-size: 82rpx;
+  line-height: 1;
+  color: #efd8b7;
+}
+
+.report-quote__copy {
+  flex: 1;
+}
+
+.report-quote__text {
+  display: block;
+  font-size: 32rpx;
+  line-height: 1.76;
+  color: #735f4b;
+}
+
+.report-quote__sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #ac9987;
+}
+
+.report-quote__plant {
+  font-size: 58rpx;
+  flex-shrink: 0;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+}
+
+.achievement-card {
+  padding: 24rpx 22rpx;
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2rpx solid rgba(244, 236, 227, 0.95);
+  box-shadow: 0 14rpx 38rpx rgba(94, 74, 50, 0.08);
+  text-align: center;
+}
+
+.achievement-card--blue {
+  background: linear-gradient(180deg, #f7fbff 0%, #f3f8ff 100%);
+}
+
+.achievement-card--gold {
+  background: linear-gradient(180deg, #fffdf5 0%, #fff8e5 100%);
+}
+
+.achievement-card--pink {
+  background: linear-gradient(180deg, #fff8fa 0%, #fff2f5 100%);
+}
+
+.achievement-card--sage {
+  background: linear-gradient(180deg, #fbfff7 0%, #f5faec 100%);
+}
+
+.achievement-card--orange {
+  background: linear-gradient(180deg, #fffaf4 0%, #fff3e8 100%);
+}
+
+.achievement-card--purple {
+  background: linear-gradient(180deg, #faf8ff 0%, #f2efff 100%);
+}
+
+.achievement-card__art {
+  width: 96rpx;
+  height: 96rpx;
+  margin: 0 auto;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+}
+
+.achievement-card__title {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.achievement-card__desc {
+  display: block;
+  margin-top: 12rpx;
+  min-height: 82rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #7c6856;
+}
+
+.achievement-card__progress {
+  margin-top: 18rpx;
+}
+
+.achievement-card__progress-text {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 24rpx;
+  color: #a08e7c;
+}

@@ -1,0 +1,129 @@
+<view class="page-shell profile-page">
+  <view class="safe-top" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="hero hero--compact">
+    <view>
+      <text class="hero__title">我的资料 <text class="hero__sprout">📒</text></text>
+      <text class="hero__subtitle">把节奏、模板和同步方式都调成更适合你自己的样子</text>
+    </view>
+
+    <view class="hero__art">
+      <view class="hero__bubble">🙂</view>
+      <view class="hero__badge">⚙</view>
+    </view>
+  </view>
+
+  <view class="stat-strip">
+    <view class="stat-strip__item">
+      <text class="stat-strip__label">总积分</text>
+      <text class="stat-strip__value">{{stats.totalScore}}</text>
+    </view>
+    <view class="stat-strip__item">
+      <text class="stat-strip__label">总记录</text>
+      <text class="stat-strip__value">{{stats.totalRecords}}</text>
+    </view>
+  </view>
+
+  <view class="stat-strip">
+    <view class="stat-strip__item">
+      <text class="stat-strip__label">连续天数</text>
+      <text class="stat-strip__value">{{stats.currentStreak}}</text>
+    </view>
+    <view class="stat-strip__item">
+      <text class="stat-strip__label">已解锁</text>
+      <text class="stat-strip__value">{{stats.unlocked}}</text>
+    </view>
+  </view>
+
+  <view class="glass-card">
+    <view class="section-head">
+      <view class="section-head__left">
+        <view class="section-head__icon">我</view>
+        <text class="section-head__title">个人信息</text>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field__label">昵称</text>
+      <textarea
+        class="field__textarea profile-textarea profile-textarea--single"
+        auto-height
+        maxlength="16"
+        data-field="nickname"
+        bindinput="handleProfileInput"
+        value="{{profile.nickname}}"
+        placeholder="写一个你喜欢的昵称"
+      ></textarea>
+    </view>
+
+    <view class="field">
+      <text class="field__label">今天想对自己说</text>
+      <textarea
+        class="field__textarea profile-textarea"
+        auto-height
+        maxlength="80"
+        data-field="focusLine"
+        bindinput="handleProfileInput"
+        value="{{profile.focusLine}}"
+        placeholder="写一句今天想送给自己的话"
+      ></textarea>
+    </view>
+
+    <view class="sheet-actions profile-actions">
+      <button class="button-primary" bindtap="saveProfile">保存资料</button>
+    </view>
+  </view>
+
+  <view class="glass-card">
+    <view class="section-head">
+      <view class="section-head__left">
+        <view class="section-head__icon">云</view>
+        <text class="section-head__title">同步与缓存</text>
+      </view>
+      <text class="section-head__meta">{{syncText}}</text>
+    </view>
+
+    <text class="inline-note">当前采用“本地优先，云端补充”的方式。没网时也能继续记录，网络恢复后可再同步。</text>
+
+    <view class="sync-row">
+      <text class="sync-row__label">启用自动同步</text>
+      <switch checked="{{syncEnabled}}" color="#8fbd62" bindchange="toggleSync"></switch>
+    </view>
+
+    <view class="sheet-actions profile-actions">
+      <button class="button-soft" bindtap="runSync">立即同步</button>
+    </view>
+  </view>
+
+  <view class="glass-card">
+    <view class="section-head">
+      <view class="section-head__left">
+        <view class="section-head__icon">任</view>
+        <text class="section-head__title">自定义任务</text>
+      </view>
+      <text class="section-head__meta">共 {{customTasks.length}} 项</text>
+    </view>
+
+    <view wx:if="{{customTasks.length}}">
+      <block wx:for="{{customTasks}}" wx:key="id">
+        <view class="template-row">
+          <text class="template-row__icon">{{item.icon}}</text>
+          <view class="template-row__copy">
+            <text class="template-row__title">{{item.title}}</text>
+            <text class="template-row__meta">目标 {{item.targetValue}}{{item.unit}} · {{item.level}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:else class="empty-note">还没有新增自定义任务，可以去“打卡”页添加一项属于你的小事。</view>
+  </view>
+
+  <view wx:if="{{guestMode}}" class="guest-mask" catchtap="goLogin">
+    <view class="guest-mask__card" catchtap="noop">
+      <text class="guest-mask__title">当前是游客模式</text>
+      <text class="guest-mask__desc">个人资料、同步设置和你的自定义任务都绑定真实用户，先登录后再编辑会更安全。</text>
+      <button class="button-primary guest-mask__button" bindtap="goLogin">去登录</button>
+    </view>
+  </view>
+</view>

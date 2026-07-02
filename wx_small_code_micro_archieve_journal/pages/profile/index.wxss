@@ -1,0 +1,71 @@
+.profile-actions {
+  margin-top: 24rpx;
+}
+
+.profile-textarea {
+  min-height: 144rpx;
+  padding-top: 24rpx;
+  padding-bottom: 24rpx;
+  font-size: 32rpx;
+  line-height: 1.7;
+}
+
+.profile-textarea--single {
+  min-height: 96rpx;
+  line-height: 1.45;
+}
+
+.sync-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 22rpx 0;
+  border-top: 2rpx solid rgba(241, 235, 226, 0.9);
+}
+
+.sync-row__label {
+  font-size: 30rpx;
+  color: #6b5847;
+}
+
+.template-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid rgba(241, 235, 226, 0.9);
+}
+
+.template-row:last-child {
+  border-bottom: none;
+}
+
+.template-row__icon {
+  width: 68rpx;
+  height: 68rpx;
+  margin-right: 18rpx;
+  border-radius: 22rpx;
+  background: #f7f2ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  flex-shrink: 0;
+}
+
+.template-row__copy {
+  flex: 1;
+}
+
+.template-row__title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.template-row__meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #8e7e6f;
+}

@@ -1,0 +1,257 @@
+<view class="page-shell home-page">
+  <view class="safe-top" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="hero">
+    <view class="hero__copy">
+      <text class="hero__title">微成就手账 <text class="hero__sprout">🌱</text></text>
+      <text class="hero__subtitle">{{heroSubtitle}}</text>
+    </view>
+  </view>
+
+  <view class="glass-card today-card">
+    <view class="section-head">
+      <view class="section-head__left">
+        <view class="section-head__icon">记</view>
+        <text class="section-head__title">今日微任务</text>
+      </view>
+      <text class="section-head__meta">{{completedCount}}/{{taskCount}} 已完成</text>
+    </view>
+
+    <block wx:for="{{todayTasks}}" wx:key="id">
+      <view class="today-task">
+        <view class="today-task__top">
+          <view class="today-task__mark {{item.completed ? 'today-task__mark--done' : item.progressed ? 'today-task__mark--progress' : ''}}">
+            <text>{{item.completed ? '✓' : item.progressed ? item.currentValue : ''}}</text>
+          </view>
+
+          <view class="today-task__body">
+            <text class="today-task__title">{{item.title}}</text>
+            <text class="today-task__subtitle">{{item.subtitle}}</text>
+
+            <view class="today-task__chips">
+              <text class="tag {{item.progressed ? 'tag--blue' : ''}}">{{item.progressText}}</text>
+              <text class="tag tag--gold">{{item.level}}</text>
+            </view>
+
+            <text class="today-task__meta">{{item.statusText}}</text>
+
+            <view class="progress-track today-task__track" wx:if="{{item.progressed}}">
+              <view class="progress-bar" style="width: {{item.progressPercent * 100}}%;"></view>
+            </view>
+          </view>
+
+          <view class="today-task__side">
+            <view class="today-task__icon">{{item.icon}}</view>
+            <view
+              class="today-task__button {{item.completed ? 'today-task__button--view' : ''}}"
+              data-task-id="{{item.id}}"
+              bindtap="handlePrimaryAction"
+            >
+              {{item.buttonText}}
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{item.canUndo}}" class="today-task__foot">
+          <text class="today-task__undo" data-task-id="{{item.id}}" bindtap="undoPunch">撤销本次打卡</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="highlight-banner">
+    <view class="highlight-banner__star">★</view>
+    <view class="highlight-banner__copy">
+      <text class="highlight-banner__title">你已经完成 {{completedCount}} 件小事，做得很好。</text>
+      <text class="highlight-banner__subtitle">今日积分 {{todayScore}} 分，连续打卡 {{streakDays}} 天</text>
+    </view>
+  </view>
+
+  <view class="glass-card week-card" bindtap="openCalendar">
+    <view class="section-head week-card__head">
+      <view class="section-head__left">
+        <text class="week-card__title">本周足迹 <text class="week-card__leaf">🍃</text></text>
+      </view>
+      <text class="week-card__link">点开查看日历</text>
+    </view>
+
+    <view class="week-track">
+      <block wx:for="{{weekTrack}}" wx:key="id">
+        <view class="week-track__item" data-date-key="{{item.dateKey}}" bindtap="openCalendar">
+          <text class="week-track__label">{{item.weekday}}</text>
+          <view class="week-track__bubble {{item.active ? 'week-track__bubble--active' : ''}} {{item.isToday ? 'week-track__bubble--today' : ''}}">
+            <text>{{item.date}}</text>
+          </view>
+          <text class="week-track__meta">{{item.doneCount ? item.doneCount : item.hasDiary ? '记' : ''}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="grid-two home-grid">
+    <view class="soft-card mood-card">
+      <text class="mood-card__label">{{moodTitle}}</text>
+      <text class="mood-card__title">{{focusLine}}</text>
+      <text class="mood-card__meta">慢一点来也没关系</text>
+      <text class="mood-card__cloud">☁</text>
+    </view>
+
+    <view class="soft-card note-card" data-date-key="{{noteCardDateKey}}" bindtap="openDiaryEditor">
+      <view class="note-card__head">
+        <text class="note-card__label">{{diaryTitle}}</text>
+        <text class="tag tag--orange">{{diaryButtonText}}</text>
+      </view>
+      <text class="note-card__body">{{diaryBody}}</text>
+      <view class="note-card__foot">
+        <text class="note-card__time">{{diaryMeta}}</text>
+        <!-- <text class="note-card__cta">点我编辑</text> -->
+      </view>
+    </view>
+  </view>
+
+  <!-- <view class="glass-card quick-card">
+    <text class="quick-card__title">继续往前走一点</text>
+    <text class="quick-card__subtitle">打卡、记目标、看成长报告，都已经准备好了。</text>
+
+    <view class="quick-card__actions">
+      <button class="button-primary quick-card__button" bindtap="openCheckin">去打卡</button>
+      <button class="button-ghost quick-card__button" bindtap="openGoalEntry">记目标</button>
+      <button class="button-soft quick-card__button" bindtap="openFootprint">看报告</button>
+    </view>
+  </view> -->
+
+  <view class="glass-card quote-card">
+    <text class="quote-card__mark">“</text>
+    <text class="quote-card__text">{{quote}}</text>
+  </view>
+
+  <view wx:if="{{calendarVisible}}" class="overlay" bindtap="closeCalendar"></view>
+  <view wx:if="{{calendarVisible}}" class="bottom-sheet calendar-sheet">
+    <view class="calendar-sheet__head">
+      <view>
+        <text class="sheet-title">日历足迹</text>
+        <text class="sheet-subtitle">点某一天，就能看到那天的小事和日记。</text>
+      </view>
+      <button class="calendar-sheet__close" bindtap="closeCalendar">关闭</button>
+    </view>
+
+    <view class="calendar-sheet__toolbar">
+      <button class="calendar-sheet__nav" bindtap="prevCalendarMonth">‹</button>
+      <text class="calendar-sheet__title">{{calendarTitle}}</text>
+      <button class="calendar-sheet__nav" bindtap="nextCalendarMonth">›</button>
+    </view>
+
+    <view class="calendar-weekdays">
+      <block wx:for="{{calendarWeekdays}}" wx:key="*this">
+        <text class="calendar-weekdays__item">{{item}}</text>
+      </block>
+    </view>
+
+    <view class="calendar-grid">
+      <block wx:for="{{calendarDays}}" wx:key="dateKey">
+        <view
+          class="calendar-cell {{item.currentMonth ? '' : 'calendar-cell--fade'}} {{item.active ? 'calendar-cell--active' : ''}} {{item.isSelected ? 'calendar-cell--selected' : ''}}"
+          data-date-key="{{item.dateKey}}"
+          bindtap="pickCalendarDay"
+        >
+          <text class="calendar-cell__day">{{item.day}}</text>
+          <text class="calendar-cell__dot" wx:if="{{item.markerText}}">{{item.markerText}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="calendar-detail">
+      <view class="calendar-detail__head">
+        <text class="calendar-detail__title">{{calendarSelectedLabel}}</text>
+        <button class="button-ghost calendar-detail__button" data-date-key="{{calendarSelectedKey}}" bindtap="openDiaryEditor">写日记</button>
+      </view>
+
+      <view wx:if="{{calendarSelectedDiary}}" class="calendar-diary">
+        <view class="calendar-diary__head">
+          <text class="calendar-diary__title">这一天的日记</text>
+          <text class="calendar-diary__time">{{calendarSelectedDiary.time}}</text>
+        </view>
+        <text class="calendar-diary__body">{{calendarSelectedDiary.content}}</text>
+      </view>
+
+      <view wx:if="{{calendarSelectedRecords.length}}">
+        <block wx:for="{{calendarSelectedRecords}}" wx:key="id">
+          <view class="calendar-record">
+            <view class="calendar-record__icon">{{item.icon}}</view>
+            <view class="calendar-record__copy">
+              <view class="calendar-record__line">
+                <text class="calendar-record__title">{{item.title}}</text>
+                <text class="tag {{item.done ? '' : 'tag--orange'}}">{{item.statusText}}</text>
+              </view>
+              <text class="calendar-record__meta">{{item.time}} · {{item.kindLabel}} · {{item.amountText}}</text>
+              <text wx:if="{{item.note}}" class="calendar-record__note">{{item.note}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <view wx:if="{{!calendarHasContent}}" class="empty-note">这一天还没有留下记录，点一下“写日记”也可以先记一句心情。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{diaryVisible}}" class="overlay" bindtap="closeDiaryEditor"></view>
+  <view wx:if="{{diaryVisible}}" class="bottom-sheet diary-sheet">
+    <text class="sheet-title">写心情日记</text>
+    <text class="sheet-subtitle">{{diaryLabel}} 这一天，想记下什么？清空内容再上传，就会删除这篇日记。</text>
+
+    <view class="field">
+      <textarea class="field__textarea diary-sheet__textarea" maxlength="500" placeholder="写下今天的感受、发生的小事，或者任何你想留下来的句子。" bindinput="handleDiaryInput" value="{{diaryContent}}"></textarea>
+    </view>
+
+    <view class="sheet-actions diary-sheet__actions">
+      <button class="button-ghost" bindtap="closeDiaryEditor">取消</button>
+      <button class="button-primary" bindtap="uploadDiary">上传日记</button>
+    </view>
+  </view>
+
+  <view wx:if="{{checkinPrompt.visible}}" class="overlay overlay--dialog" bindtap="cancelCheckinPrompt"></view>
+  <view wx:if="{{checkinPrompt.visible}}" class="dialog-card checkin-prompt">
+    <text class="sheet-title">{{checkinPrompt.title}}</text>
+    <text class="sheet-subtitle">{{checkinPrompt.subtitle}}</text>
+
+    <view wx:if="{{checkinPrompt.mode === 'complete'}}" class="field">
+      <input
+        class="field__input checkin-prompt__input"
+        focus
+        maxlength="80"
+        placeholder="{{checkinPrompt.placeholder}}"
+        value="{{checkinPrompt.inputValue}}"
+        bindinput="handleCheckinPromptInput"
+      />
+    </view>
+
+    <view wx:else class="checkin-prompt__amount">
+      <text class="checkin-prompt__sentence">我已经完成了</text>
+
+      <view class="checkin-prompt__picker-row">
+        <picker-view class="checkin-prompt__picker" indicator-style="height: 84rpx;" value="{{checkinPrompt.pickerValue}}" bindchange="handleCheckinPromptPickerChange">
+          <picker-view-column>
+            <view wx:for="{{checkinPrompt.amountOptions}}" wx:key="*this" class="checkin-prompt__picker-item">{{item}}</view>
+          </picker-view-column>
+        </picker-view>
+        <text class="checkin-prompt__unit">{{checkinPrompt.unit}}</text>
+      </view>
+
+      <text class="checkin-prompt__sentence">的「{{checkinPrompt.taskTitle}}」任务</text>
+      <text class="checkin-prompt__summary">当前选择 {{checkinPrompt.selectedAmount}}{{checkinPrompt.unit}} / 目标 {{checkinPrompt.targetValue}}{{checkinPrompt.unit}}</text>
+    </view>
+
+    <view class="sheet-actions">
+      <button class="button-ghost" bindtap="cancelCheckinPrompt">取消</button>
+      <button class="button-primary" bindtap="confirmCheckinPrompt">确认打卡</button>
+    </view>
+  </view>
+
+  <view wx:if="{{guestMode}}" class="guest-mask" catchtap="goLogin">
+    <view class="guest-mask__card" catchtap="noop">
+      <text class="guest-mask__title">当前是游客模式</text>
+      <text class="guest-mask__desc">首页、打卡、报告和个人资料都需要先登录。点击下面按钮后，会进入微信登录页。</text>
+      <button class="button-primary guest-mask__button" bindtap="goLogin">去登录</button>
+    </view>
+  </view>
+</view>

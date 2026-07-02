@@ -1,0 +1,9 @@
+{
+  "desc": "demo project",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

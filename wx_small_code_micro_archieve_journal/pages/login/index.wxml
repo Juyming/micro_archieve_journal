@@ -1,0 +1,34 @@
+<view class="page-shell login-page">
+  <view class="safe-top" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="login-card">
+    <view class="login-card__hero">
+      <text class="login-card__eyebrow">微信登录</text>
+      <text class="login-card__title">先登录，再把每一次微小进步记下来</text>
+      <text class="login-card__subtitle">这里不再自动生成假账号，登录会使用微信 `code` 去后端换取真实 `openid`。</text>
+    </view>
+
+    <view class="login-avatar">
+      <button class="login-avatar__button" open-type="chooseAvatar" bindchooseavatar="handleChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="login-avatar__image" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <text wx:else class="login-avatar__placeholder">选头像</text>
+      </button>
+    </view>
+
+    <view class="field">
+      <text class="field__label">昵称</text>
+      <input
+        class="field__input"
+        maxlength="16"
+        placeholder="输入一个你喜欢的昵称"
+        value="{{nickname}}"
+        bindinput="handleNicknameInput"
+      />
+    </view>
+
+    <view class="login-actions">
+      <button class="button-primary login-actions__primary" loading="{{submitting}}" bindtap="submitLogin">微信授权登录</button>
+      <button class="button-ghost login-actions__ghost" bindtap="closePage">稍后再说</button>
+    </view>
+  </view>
+</view>
